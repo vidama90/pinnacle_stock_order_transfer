@@ -1,0 +1,148 @@
+<mvc:View controllerName="com.atg.mda.seasonupload.controller.MaterialVariantsTree"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:core="sap.ui.core"
+    xmlns:table="sap.ui.table"
+    xmlns="sap.m">
+    <Page id="page" title="Material Variants Tree" showNavButton="true" navButtonPress="onNavBack">
+        <content>
+            <VBox class="sapUiMediumMargin">
+                <!-- Filter Panel -->
+                <Panel headerText="Filters" class="sapUiResponsiveMargin" expanded="false">
+                    <content>
+                        <HBox class="sapUiSmallMargin" wrap="Wrap">
+                            <VBox class="sapUiSmallMarginEnd">
+                                <Label text="Brand:" class="sapUiTinyMarginBottom"/>
+                                <Input id="brandFilter" placeholder="Enter Brand" width="150px"/>
+                            </VBox>
+                            <VBox class="sapUiSmallMarginEnd">
+                                <Label text="Season:" class="sapUiTinyMarginBottom"/>
+                                <Input id="seasonFilter" placeholder="Enter Season" width="150px"/>
+                            </VBox>
+                            <VBox class="sapUiSmallMarginEnd">
+                                <Label text="Material:" class="sapUiTinyMarginBottom"/>
+                                <Input id="materialFilter" placeholder="Enter Material" width="200px"/>
+                            </VBox>
+                            <VBox class="sapUiSmallMarginTop">
+                                <Button text="Apply Filters" type="Emphasized" press="onApplyFilters"/>
+                                <Button text="Clear" type="Default" press="onClearFilters" class="sapUiTinyMarginTop"/>
+                                <Button text="Debug Data" type="Transparent" press="onDebugData" class="sapUiTinyMarginTop" icon="sap-icon://sys-help"/>
+                                <Button text="Show as Flat Table" type="Ghost" press="onShowFlatTable" class="sapUiTinyMarginTop" icon="sap-icon://table-view"/>
+                                <Button text="Refresh Tree" type="Accept" press="onRefreshTree" class="sapUiTinyMarginTop" icon="sap-icon://refresh"/>
+                                <Button text="Fix Tree Structure" type="Emphasized" press="onFixTreeStructure" class="sapUiTinyMarginTop" icon="sap-icon://tree"/>
+                                <Button text="Leaf Nodes Only" type="Success" press="onShowLeafNodesOnly" class="sapUiTinyMarginTop" icon="sap-icon://product"/>
+                                <Button text="Get Selected" type="Attention" press="onGetSelectedMaterials" class="sapUiTinyMarginTop" icon="sap-icon://multiselect-all"/>
+                            </VBox>
+                        </HBox>
+                    </content>
+                </Panel>
+
+                <!-- Tree Table -->
+                <Panel headerText="Material Variants Hierarchy" class="sapUiResponsiveMargin">
+                    <content>
+                        <table:TreeTable id="materialVariantsTree"
+                                         rows="{
+                                             path: '/MaterialVariantsTree',
+                                             parameters: {
+                                                 treeAnnotationProperties: {
+                                                     hierarchyLevelFor: 'HierarchyLevel',
+                                                     hierarchyNodeFor: 'NodeId',
+                                                     hierarchyParentNodeFor: 'ParentNodeId',
+                                                     hierarchyDrillStateFor: 'DrillState'
+                                                 }
+                                             }
+                                         }"
+                                         selectionMode="None"
+                                         enableSelectAll="false"
+                                         toggleOpenState="onToggleOpenState"
+                                         class="sapUiSizeCompact">
+                            
+                            <!-- Define Columns -->
+                            <table:columns>
+                                <table:Column width="500px">
+                                    <Label text="Material / Description"/>
+                                    <table:template>
+                                        <HBox alignItems="Center">
+                                            <!-- Custom checkbox - only visible for leaf nodes -->
+                                            <CheckBox visible="{parts: ['HierarchyLevel', 'DrillState'], formatter: '.isLeafNode'}" 
+                                                     selected="{path: 'Selected', mode: 'TwoWay'}"
+                                                     select="onCustomCheckBoxSelect"
+                                                     class="sapUiTinyMarginEnd"/>
+                                            <core:Icon src="sap-icon://product" class="sapUiTinyMarginEnd" color="#0070f2"/>
+                                            <VBox>
+                                                <Text text="{VariantMaterial}" class="sapMTitle"/>
+                                                <Text text="{MaterialDescription}" class="sapMLabel"/>
+                                            </VBox>
+                                        </HBox>
+                                    </table:template>
+                                </table:Column>
+                                
+                                <table:Column width="120px">
+                                    <Label text="Brand"/>
+                                    <table:template>
+                                        <Text text="{Brand}"/>
+                                    </table:template>
+                                </table:Column>
+                                
+                                <table:Column width="100px">
+                                    <Label text="Season"/>
+                                    <table:template>
+                                        <Text text="{Season}"/>
+                                    </table:template>
+                                </table:Column>
+                                
+                                <table:Column width="120px">
+                                    <Label text="Color"/>
+                                    <table:template>
+                                        <Text text="{Colour}"/>
+                                    </table:template>
+                                </table:Column>
+                                
+                                <table:Column width="100px">
+                                    <Label text="Size"/>
+                                    <table:template>
+                                        <Text text="{ColorSize}"/>
+                                    </table:template>
+                                </table:Column>
+                                
+                                <table:Column width="100px">
+                                    <Label text="Gender"/>
+                                    <table:template>
+                                        <Text text="{Gender}"/>
+                                    </table:template>
+                                </table:Column>
+                                
+                                <table:Column width="100px">
+                                    <Label text="Plant"/>
+                                    <table:template>
+                                        <Text text="{Plant}"/>
+                                    </table:template>
+                                </table:Column>
+                                
+                                <table:Column width="120px">
+                                    <Label text="Storage Loc."/>
+                                    <table:template>
+                                        <Text text="{StorageLocation}"/>
+                                    </table:template>
+                                </table:Column>
+                                
+                                <table:Column width="100px">
+                                    <Label text="Class"/>
+                                    <table:template>
+                                        <Text text="{Class}"/>
+                                    </table:template>
+                                </table:Column>
+                                
+                                <table:Column width="100px">
+                                    <Label text="COO"/>
+                                    <table:template>
+                                        <Text text="{COO}"/>
+                                    </table:template>
+                                </table:Column>
+                            </table:columns>
+                        </table:TreeTable>
+                    </content>
+                </Panel>
+            </VBox>
+        </content>
+    </Page>
+</mvc:View>

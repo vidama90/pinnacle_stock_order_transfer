@@ -1,0 +1,213 @@
+/* Pinnacle Stock Report Custom Styles */
+
+/* Main container styling */
+.sapUiMediumMargin .sapMPanel {
+    margin-bottom: 1rem;
+}
+
+/* Filter form styling */
+.sapUiSmallMargin .sapUiFormSimpleForm {
+    background-color: #fafafa;
+    border: 1px solid #e5e5e5;
+    border-radius: 4px;
+    padding: 1rem;
+}
+
+/* Table toolbar styling */
+.sapMTB {
+    border-bottom: 1px solid #e5e5e5;
+}
+
+/* Tree table styling */
+.sapUiTableTreeTable {
+    border: 1px solid #e5e5e5;
+    border-radius: 4px;
+}
+
+/* Responsive table styling */
+.sapMList {
+    border: 1px solid #e5e5e5;
+    border-radius: 4px;
+}
+
+/* Panel header styling */
+.sapMPanel > .sapMPanelHdr {
+    background-color: #f5f5f5;
+    border-bottom: 1px solid #e5e5e5;
+}
+
+/* Button group styling */
+.sapMTB .sapMBtn {
+    margin-right: 0.5rem;
+}
+
+/* Selection filter styling */
+.sapMSelect {
+    min-width: 200px;
+}
+
+/* Compact mode for tables */
+.sapUiSizeCompact .sapUiTableDataCell {
+    padding: 0.25rem 0.5rem;
+}
+
+.sapUiSizeCompact .sapMLIBContent {
+    padding: 0.5rem;
+}
+
+/* Form field spacing */
+.sapUiFormSimpleForm .sapMLabel {
+    font-weight: 500;
+    color: #333;
+}
+
+.sapUiFormSimpleForm .sapMInputBase {
+    margin-bottom: 0.5rem;
+}
+
+/* Panel content padding */
+.sapMPanelContent {
+    padding: 1rem;
+}
+
+/* Tree table hierarchy indicators */
+.sapUiTableTreeTable .sapUiTableTreeNodeLeaf .sapUiTableCell {
+    padding-left: 2rem;
+}
+
+/* Status and emphasis */
+.pinnacle-status-active {
+    color: #107e3e;
+    font-weight: 500;
+}
+
+.pinnacle-status-inactive {
+    color: #bb0000;
+    font-weight: 500;
+}
+
+/* Export button styling */
+.sapMBtn[data-sap-ui*="Export"] {
+    background-color: #0a6ed1;
+    color: white;
+}
+
+/* Settings button styling */
+.sapMBtn[data-sap-ui*="Settings"] {
+    background-color: #6c757d;
+    color: white;
+}
+
+/* DynamicPage Content Alignment Fix */
+.sapFDynamicPageContent .sapUiContentPadding {
+    padding: 1rem 2rem !important;
+}
+
+/* Remove excessive margins from panels in DynamicPage */
+.sapFDynamicPageContent .sapMPanel {
+    margin-left: 0;
+    margin-right: 0;
+}
+
+/* Ensure tables fill their containers properly */
+.sapFDynamicPageContent .sapUiTableTreeTable,
+.sapFDynamicPageContent .sapUiCompSmartTable {
+    width: 100%;
+    margin: 0;
+}
+
+/* Disabled row styling for color-plant-size selection logic */
+.pinnacle-disabled-row {
+    opacity: 0.5;
+    background-color: #f5f5f5 !important;
+    pointer-events: none;
+}
+
+.pinnacle-disabled-row .sapUiTableCell {
+    color: #666666 !important;
+}
+
+/* SAP UI5 Table row disabled styling */
+.sapUiTableRowDisabled {
+    opacity: 0.6;
+    background-color: #fafafa !important;
+}
+
+.sapUiTableRowDisabled .sapUiTableCell {
+    color: #999999 !important;
+}
+
+.sapUiTableRowDisabled:hover {
+    background-color: #fafafa !important;
+}
+
+/* Disabled checkbox styling */
+.sapUiTableRowSelectionDisabled {
+    opacity: 0.5;
+    pointer-events: none;
+}
+
+.sapUiTableRowSelectionDisabled input[type="checkbox"] {
+    cursor: not-allowed;
+}
+
+/* Additional disabled row styling */
+.pinnacle-row-disabled {
+    background-color: #fafafa !important;
+    opacity: 0.6;
+}
+
+.pinnacle-row-disabled:hover {
+    background-color: #fafafa !important;
+}
+
+.pinnacle-row-disabled .sapUiTableCell {
+    color: #999999 !important;
+}
+
+.pinnacle-row-disabled .sapUiTableRowSelectionCell {
+    pointer-events: none !important;
+    cursor: not-allowed !important;
+}
+
+/* Comprehensive checkbox disabled styling */
+.pinnacle-checkbox-disabled {
+    opacity: 0.3 !important;
+    pointer-events: none !important;
+    cursor: not-allowed !important;
+}
+
+.sapUiTableRowSelectionDisabled {
+    opacity: 0.4 !important;
+    background-color: #f5f5f5 !important;
+    cursor: not-allowed !important;
+}
+
+.sapUiTableRowSelectionDisabled * {
+    pointer-events: none !important;
+    cursor: not-allowed !important;
+}
+
+/* Prevent selection on disabled rows */
+.sapUiTableRowDisabled .sapUiTableRowSelectionCell,
+.pinnacle-row-disabled .sapUiTableRowSelectionCell {
+    user-select: none !important;
+    -webkit-user-select: none !important;
+    -moz-user-select: none !important;
+    -ms-user-select: none !important;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .sapUiFormSimpleForm {
+        padding: 0.5rem;
+    }
+    
+    .sapMTB .sapMBtn {
+        margin-bottom: 0.5rem;
+    }
+    
+    .sapMSelect {
+        min-width: 150px;
+    }
+}

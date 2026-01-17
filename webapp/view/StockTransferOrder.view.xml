@@ -1,0 +1,141 @@
+<mvc:View controllerName="com.atg.ptp.stocktransorder.controller.StockTransferOrder"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:table="sap.ui.table"
+    xmlns:smartTable="sap.ui.comp.smarttable"
+    xmlns:smartFilterBar="sap.ui.comp.smartfilterbar"
+    xmlns:smartVariant="sap.ui.comp.smartvariants"
+    xmlns:f="sap.f"
+    xmlns:form="sap.ui.layout.form">
+
+    <f:DynamicPage id="dynamicPage" headerExpanded="true" showFooter="false">
+        
+        <!-- Dynamic Page Title -->
+        <f:title>
+            <f:DynamicPageTitle id="dynamicPageTitle">
+                <f:heading>
+                    <Title text="{i18n>title}" level="H1"/>
+                </f:heading>
+            </f:DynamicPageTitle>
+        </f:title>
+
+        <!-- Dynamic Page Header (Collapsible and Pinnable) -->
+        <f:header>
+            <f:DynamicPageHeader id="dynamicPageHeader" pinnable="true">
+                <VBox class="sapUiSmallMargin">
+                    <!-- RTO Smart Filter Bar -->
+                    <smartFilterBar:SmartFilterBar id="rtoSmartFilterBar" 
+                                              entitySet="ReadyToOrderMaterials" 
+                                              basicSearchFieldName=""
+                                              enableBasicSearch="false"
+                                              showFilterConfiguration="true"
+                                              showGoOnFB="true"
+                                              showClearOnFB="true"
+                                              search="onRTOSearch"
+                                              filterChange="onRTOFilterChange"
+                                              reset="onRTOResetFilters"
+                                              class="sapUiSmallMarginBottom"
+                                              considerSelectionVariants="false"
+                                              useToolbar="true"
+                                              deltaVariantMode="false"
+                                              useVariantManagement="true"
+                                              persistencyKey="RTOFilterVariants"
+                                              visible="{viewModel>/isRTOVisible}"/>
+
+                    <!-- STO Smart Filter Bar -->
+                    <smartFilterBar:SmartFilterBar id="stoSmartFilterBar" 
+                                              entitySet="PinnacleSTO" 
+                                              basicSearchFieldName="Material"
+                                              enableBasicSearch="false"
+                                              showFilterConfiguration="true"
+                                              showGoOnFB="true"
+                                              showClearOnFB="true"
+                                              search="onSTOSearch"
+                                              filterChange="onSTOFilterChange"
+                                              reset="onSTOResetFilters"
+                                              class="sapUiSmallMarginBottom"
+                                              considerSelectionVariants="false"
+                                              useToolbar="true"
+                                              deltaVariantMode="false"
+                                              useVariantManagement="true"
+                                              persistencyKey="STOSmartFilterBar"
+                                              visible="{viewModel>/isSTOVisible}"/>
+                </VBox>
+            </f:DynamicPageHeader>
+        </f:header>
+
+        <!-- Dynamic Page Content -->
+        <f:content>
+            <!-- IconTabBar for RTO/STO Navigation -->
+            <IconTabBar id="iconTabBar" 
+                       selectedKey="{viewModel>/currentTable}" 
+                       select="onTabSelect"
+                       class="sapUiResponsiveContentPadding">
+                <items>
+                    <IconTabFilter key="RTO" 
+                                  text="{i18n>pinnacleRTOTable}" 
+                                  icon="sap-icon://cart"
+                                  iconColor="Positive">
+                        <!-- RTO Smart Table - Direct, No Panel -->
+                        <smartTable:SmartTable id="readyToOrderMaterialsTable"
+                                             entitySet="ReadyToOrderMaterials"
+                                             smartFilterId="rtoSmartFilterBar"
+                                             tableType="GridTable"
+                                             useExportToExcel="false"
+                                             useVariantManagement="true"
+                                             useTablePersonalisation="true"
+                                             persistencyKey="ReadyToOrderMaterialsTable"
+                                             header="{i18n>pinnacleRTOTableTitle}"
+                                             showRowCount="true"
+                                             enableAutoBinding="true"
+                                             beforeRebindTable="onBeforeRebindRTOTable"
+                                             class="sapUiSizeCompact"
+                                             enableAutoColumnWidth="true">
+                            
+                            <smartTable:customData>
+                                <core:CustomData key="p13nMode" value="Column,Sort,Filter" writeToDom="true"/>
+                            </smartTable:customData>
+                            
+                            <smartTable:customToolbar>
+                                <Toolbar>
+                                    <ToolbarSpacer/>
+                                    <Text text="{viewModel>/rtoSelectedCount} selected" class="sapUiMediumMarginEnd"/>
+                                    <Button text="Refresh" press="onRefreshRTO" icon="sap-icon://refresh" tooltip="Refresh data"/>
+                                    <Button text="{i18n>createSTOBtn}" press="onCreateSTO" icon="sap-icon://create" type="Emphasized"/>
+                                </Toolbar>
+                            </smartTable:customToolbar>
+                        </smartTable:SmartTable>
+                    </IconTabFilter>
+                    
+                    <IconTabFilter key="STO" 
+                                  text="{i18n>pinnacleSTOTable}" 
+                                  icon="sap-icon://shipping-status"
+                                  iconColor="Critical">
+                        <!-- STO Smart Table - Direct, No Panel -->
+                        <smartTable:SmartTable id="pinnacleSTOSmartTable"
+                                             entitySet="PinnacleSTO"
+                                             smartFilterId="stoSmartFilterBar"
+                                             tableType="GridTable"
+                                             useExportToExcel="true"
+                                             useVariantManagement="true"
+                                             useTablePersonalisation="true"
+                                             persistencyKey="PinnacleSTOTable"
+                                             header="{i18n>pinnacleSTOTableTitle}"
+                                             showRowCount="true"
+                                             enableAutoBinding="true"
+                                             beforeRebindTable="onBeforeRebindSTOTable"
+                                             class="sapUiSizeCompact">
+                            
+                            <smartTable:customToolbar>
+                                <Toolbar>
+                                    <ToolbarSpacer/>
+                                </Toolbar>
+                            </smartTable:customToolbar>
+                        </smartTable:SmartTable>
+                    </IconTabFilter>
+                </items>
+            </IconTabBar>
+        </f:content>
+    </f:DynamicPage>
+</mvc:View>

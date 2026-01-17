@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core">
+    <Dialog
+        id="tablePersonalizationDialog"
+        title="{persoModel>/title}"
+        contentWidth="25rem"
+        contentHeight="30rem"
+        draggable="true"
+        resizable="true"
+        styleClass="sapUiSizeCompact sapUiResponsiveMargin">
+        
+        <content>
+            <VBox class="sapUiNoContentPadding">
+                
+                <!-- Header with Icon -->
+                <HBox alignItems="Center" class="sapUiMediumMargin">
+                    <core:Icon src="sap-icon://action-settings" class="sapUiTinyMarginEnd" color="Default" />
+                    <Text text="Columns" class="sapUiMediumText" />
+                </HBox>
+                
+                <!-- Search Field -->
+                <SearchField 
+                    id="personalizationSearchField"
+                    placeholder="Search"
+                    width="100%"
+                    liveChange="onPersonalizationSearch"
+                    class="sapUiMediumMarginBegin sapUiMediumMarginEnd sapUiSmallMarginBottom" />
+                
+                <!-- Columns Table -->
+                <Table 
+                    id="columnsTable"
+                    items="{persoModel>/availableColumns}"
+                    mode="None"
+                    showSeparators="Inner"
+                    class="sapUiSizeCompact">
+                    
+                    <!-- Table Header -->
+                    <headerToolbar>
+                        <Toolbar class="sapUiSizeCompact">
+                            <Title text="Available Columns ({persoModel>/availableColumns/length})" level="H5" />
+                            <ToolbarSpacer />
+                            <Text text="{persoModel>/visibleColumns/length} selected" class="sapUiContentLabelColor" />
+                        </Toolbar>
+                    </headerToolbar>
+                    
+                    <!-- Table Columns -->
+                    <columns>
+                        <Column width="3rem">
+                            <Text text="" />
+                        </Column>
+                        <Column>
+                            <Text text="Column" />
+                        </Column>
+                    </columns>
+                    
+                    <!-- Table Items -->
+                    <items>
+                        <ColumnListItem>
+                            <cells>
+                                <CheckBox
+                                    selected="{persoModel>visible}"
+                                    select="onColumnSelectionChange"
+                                    tooltip="Show/Hide column" />
+                                <VBox class="sapUiNoContentPadding">
+                                    <Text text="{persoModel>text}" class="sapUiMediumText" />
+                                    <Text text="Index: {persoModel>index}" class="sapUiSmallText sapUiContentLabelColor" />
+                                </VBox>
+                            </cells>
+                        </ColumnListItem>
+                    </items>
+                    
+                </Table>
+                
+            </VBox>
+        </content>
+        
+        <buttons>
+            <Button
+                text="Reset"
+                type="Transparent"
+                press="onResetPersonalization"
+                tooltip="Reset to default" />
+            <Button
+                text="Cancel"
+                press="onCancelPersonalization" />
+            <Button
+                text="OK"
+                type="Emphasized"
+                press="onApplyPersonalization"
+                tooltip="Apply personalization" />
+        </buttons>
+        
+    </Dialog>
+</core:FragmentDefinition>

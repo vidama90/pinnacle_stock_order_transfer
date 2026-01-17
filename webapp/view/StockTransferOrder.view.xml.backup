@@ -1,0 +1,293 @@
+<mvc:View controllerName="com.atg.ptp.stocktransorder.controller.StockTransferOrde                        <VBox>
+                            <!-- Standalone Variant Management for RTO Table -->
+                            <smartVariant:SmartVariantManagement id="rtoVariantManagement"
+                                                                showExecuteOnSelection="false"
+                                                                showShare="true"
+                                                                persistencyKey="RTOTableVariants"/>
+                            
+                            <!-- Toolbar outside scroll container -->
+                            <Toolbar class="sapUiMediumMarginBottom">
+                                <Title text="{i18n>pinnacleRTOTableTitle}" level="H4"/>
+                                <ToolbarSpacer/>
+                                <Text text="{viewModel>/rtoSelectedCount} selected" class="sapUiMediumMarginEnd"/>
+                                <Button text="Refresh" press="onRefreshRTO" icon="sap-icon://refresh" tooltip="Refresh data"/>
+                                <Button text="{i18n>createSTOBtn}" press="onCreateSTO" icon="sap-icon://create" type="Emphasized"/>
+                                <Button text="{i18n>settingsBtn}" press="onRTOSettings" icon="sap-icon://action-settings"/>
+                            </Toolbar>lns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:table="sap.ui.table"
+    xmlns:smartTable="sap.ui.comp.smarttable"
+    xmlns:smartFilterBar="sap.ui.comp.smartfilterbar"
+    xmlns:smartVariant="sap.ui.comp.smartvariants"
+    xmlns:f="sap.f"
+    xmlns:form="sap.ui.layout.form">
+
+    <f:DynamicPage id="dynamicPage" headerExpanded="true" showFooter="false">
+        
+        <!-- Dynamic Page Title -->
+        <f:title>
+            <f:DynamicPageTitle id="dynamicPageTitle">
+                <f:heading>
+                    <Title text="{i18n>title}" level="H1"/>
+                </f:heading>
+                <f:actions>
+                    <HBox alignItems="Center" class="sapUiSmallMargin">
+                        <Label text="{i18n>selectTableLabel}" class="sapUiSmallMarginEnd"/>
+                        <Select id="tableSelector" selectedKey="RTO" change="onTableSelectionChange" width="250px">
+                            <core:Item key="RTO" text="{i18n>pinnacleRTOTable}"/>
+                            <core:Item key="STO" text="{i18n>pinnacleSTOTable}"/>
+                        </Select>
+                    </HBox>
+                </f:actions>
+            </f:DynamicPageTitle>
+        </f:title>
+
+        <!-- Dynamic Page Header (Collapsible and Pinnable) -->
+        <f:header>
+            <f:DynamicPageHeader id="dynamicPageHeader" pinnable="true">
+                <VBox class="sapUiSmallMargin">
+                    <!-- RTO Smart Filter Bar with Shared Variant Management -->
+                    <smartFilterBar:SmartFilterBar id="rtoSmartFilterBar" 
+                                              entitySet="ReadyToOrderMaterials" 
+                                              basicSearchFieldName=""
+                                              enableBasicSearch="false"
+                                              showFilterConfiguration="true"
+                                              showGoOnFB="true"
+                                              showClearOnFB="true"
+                                              search="onRTOSearch"
+                                              filterChange="onRTOFilterChange"
+                                              reset="onRTOResetFilters"
+                                              class="sapUiSmallMarginBottom"
+                                              considerSelectionVariants="false"
+                                              useToolbar="true"
+                                              deltaVariantMode="false"
+                                              useVariantManagement="false"
+                                              visible="{viewModel>/isRTOVisible}"/>
+
+                    <!-- STO Smart Filter Bar -->
+                    <!-- Variant management on FilterBar - will save filters AND linked table settings -->
+                    <smartFilterBar:SmartFilterBar id="stoSmartFilterBar" 
+                                              entitySet="PinnacleSTO" 
+                                              basicSearchFieldName="Material"
+                                              enableBasicSearch="false"
+                                              showFilterConfiguration="true"
+                                              showGoOnFB="true"
+                                              showClearOnFB="true"
+                                              search="onSTOSearch"
+                                              filterChange="onSTOFilterChange"
+                                              reset="onSTOResetFilters"
+                                              class="sapUiSmallMarginBottom"
+                                              considerSelectionVariants="false"
+                                              useToolbar="true"
+                                              deltaVariantMode="false"
+                                              useVariantManagement="true"
+                                              persistencyKey="STOSmartFilterBar"
+                                              visible="{viewModel>/isSTOVisible}"/>
+                </VBox>
+            </f:DynamicPageHeader>
+        </f:header>
+
+        <!-- Dynamic Page Content -->
+        <f:content>
+            <VBox>
+                <!-- Pinnacle RTO Section (Responsive Table) -->
+                <Panel id="rtoPanel" headerText="{i18n>pinnacleRTOTitle}" class="sapUiSmallMarginBottom" expandable="true" expanded="true" visible="{viewModel>/isRTOVisible}">
+                    <content>
+                        <VBox>
+                            <!-- Standalone Variant Management for RTO Table -->
+                            <smartVariant:SmartVariantManagement id="rtoVariantManagement"
+                                                                showExecuteOnSelection="false"
+                                                                showShare="true"
+                                                                persistencyKey="RTOTableVariants"/>
+                            
+                            <!-- Toolbar outside scroll container -->
+                            <Toolbar class="sapUiMediumMarginBottom">
+                                <Title text="{i18n>pinnacleRTOTableTitle}" level="H4"/>
+                                <ToolbarSpacer/>
+                                <Text text="{viewModel>/rtoSelectedCount} selected" class="sapUiMediumMarginEnd"/>
+                                <Button text="Refresh" press="onRefreshRTO" icon="sap-icon://refresh" tooltip="Refresh data"/>
+                                <Button text="{i18n>createSTOBtn}" press="onCreateSTO" icon="sap-icon://create" type="Emphasized"/>
+                                <Button text="{i18n>settingsBtn}" press="onRTOSettings" icon="sap-icon://action-settings"/>
+                            </Toolbar>
+                            
+                            <!-- Scroll container for table only -->
+                            <ScrollContainer horizontal="true" vertical="false" height="auto">
+                                <!-- RTO Grid Table for ReadyToOrderMaterials -->
+                                <table:Table id="readyToOrderMaterialsTable"
+                                           rows="{/ReadyToOrderMaterials}"
+                                           visibleRowCount="10"
+                                           selectionMode="MultiToggle"
+                                           enableSelectAll="false"
+                                           rowSelectionChange="onRTOSelectionChange"
+                                           class="sapUiSizeCompact sapUiNoMargin"
+                                           width="100%">
+                            
+                            <!-- Single Column for Vertical Content Display -->
+                            <!-- Grid Table Columns -->
+                            <table:columns>
+                                <table:Column width="12rem" hAlign="Begin">
+                                    <Label text="Material"/>
+                                    <table:template>
+                                        <Text text="{VariantMaterial}" wrapping="false"/>
+                                    </table:template>
+                                </table:Column>
+                                <table:Column width="8rem" hAlign="Center">
+                                    <Label text="Brand"/>
+                                    <table:template>
+                                        <Text text="{Brand}" wrapping="false"/>
+                                    </table:template>
+                                </table:Column>
+                                <table:Column width="15rem" hAlign="Begin">
+                                    <Label text="Description"/>
+                                    <table:template>
+                                        <Text text="{MaterialDescription}" wrapping="false"/>
+                                    </table:template>
+                                </table:Column>
+                                <table:Column width="8rem" hAlign="Center">
+                                    <Label text="Season"/>
+                                    <table:template>
+                                        <Text text="{Season}" wrapping="false"/>
+                                    </table:template>
+                                </table:Column>
+                                <table:Column width="8rem" hAlign="Center">
+                                    <Label text="Color"/>
+                                    <table:template>
+                                        <Text text="{Colour}" wrapping="false"/>
+                                    </table:template>
+                                </table:Column>
+                                <table:Column width="6rem" hAlign="Center">
+                                    <Label text="Size"/>
+                                    <table:template>
+                                        <Text text="{ColorSize}" wrapping="false"/>
+                                    </table:template>
+                                </table:Column>
+                                <table:Column width="12rem" hAlign="Center">
+                                    <Label text="Hierarchy Node"/>
+                                    <table:template>
+                                        <Text text="{MaterialHierarchyCategory}" wrapping="false"/>
+                                    </table:template>
+                                </table:Column>
+                                <table:Column width="8rem" hAlign="Center">
+                                    <Label text="Gender"/>
+                                    <table:template>
+                                        <Text text="{Gender}" wrapping="false"/>
+                                    </table:template>
+                                </table:Column>
+                                <table:Column width="8rem" hAlign="Center">
+                                    <Label text="Receiving Plant"/>
+                                    <table:template>
+                                        <Text text="{ReceivingPlant}" wrapping="false"/>
+                                    </table:template>
+                                </table:Column>
+                                <table:Column width="8rem" hAlign="Center">
+                                    <Label text="Supplier Plant"/>
+                                    <table:template>
+                                        <Text text="{SupplierPlant}" wrapping="false"/>
+                                    </table:template>
+                                </table:Column>
+                                <table:Column width="10rem" hAlign="Center">
+                                    <Label text="Storage Location"/>
+                                    <table:template>
+                                        <Text text="{StorageLocation}" wrapping="false"/>
+                                    </table:template>
+                                </table:Column>
+                                <table:Column width="8rem" hAlign="Center">
+                                    <Label text="Class"/>
+                                    <table:template>
+                                        <Text text="{Class}" wrapping="false"/>
+                                    </table:template>
+                                </table:Column>
+                                <table:Column width="8rem" hAlign="Center">
+                                    <Label text="COO"/>
+                                    <table:template>
+                                        <Text text="{COO}" wrapping="false"/>
+                                    </table:template>
+                                </table:Column>
+                                <table:Column width="8rem" hAlign="Center">
+                                    <Label text="Company Code"/>
+                                    <table:template>
+                                        <Text text="{CompanyCode}" wrapping="false"/>
+                                    </table:template>
+                                </table:Column>
+                                <table:Column width="10rem" hAlign="Center">
+                                    <Label text="Purchasing Group"/>
+                                    <table:template>
+                                        <Text text="{PurchasingGroup}" wrapping="false"/>
+                                    </table:template>
+                                </table:Column>
+                                <table:Column width="10rem" hAlign="End">
+                                    <Label text="Available Stock"/>
+                                    <table:template>
+                                        <Text text="{AvailableStock}" wrapping="false"/>
+                                    </table:template>
+                                </table:Column>
+                                <table:Column width="8rem" hAlign="Center">
+                                    <Label text="Base Unit"/>
+                                    <table:template>
+                                        <Text text="{BaseUnit}" wrapping="false"/>
+                                    </table:template>
+                                </table:Column>
+                            </table:columns>
+                        </table:Table>
+                            </ScrollContainer>
+                        </VBox>
+
+                        <!-- Commented out TreeTable for future reference -->
+                        <!--
+                        <table:TreeTable id="materialVariantsTree"
+                                         rows="{
+                                             path: '/PinnacleRTO',
+                                             parameters: {
+                                                 treeAnnotationProperties: {
+                                                     hierarchyLevelFor: 'HierarchyLevel',
+                                                     hierarchyNodeFor: 'NodeId',
+                                                     hierarchyParentNodeFor: 'ParentNodeId',
+                                                     hierarchyDrillStateFor: 'DrillState'
+                                                 }
+                                             }
+                                         }"
+                                         width="100%"
+                                         visibleRowCountMode="Fixed"
+                                         visibleRowCount="10">
+                        </table:TreeTable>
+                        -->
+                        
+                    </content>
+                </Panel>
+
+                <!-- Pinnacle STO Section (Responsive Table) -->
+                <Panel id="stoPanel" headerText="{i18n>pinnacleSTOTitle}" class="sapUiSmallMarginBottom" expandable="true" expanded="false" visible="{viewModel>/isSTOVisible}">
+                    <content>
+
+                        <!-- STO Smart Table -->
+                        <!-- Standard SAP UI5: persistencyKey enables automatic column persistence -->
+                        <!-- useTablePersonalisation="true" enables the settings dialog -->
+                        <smartTable:SmartTable id="pinnacleSTOSmartTable"
+                                             entitySet="PinnacleSTO"
+                                             smartFilterId="stoSmartFilterBar"
+                                             tableType="ResponsiveTable"
+                                             useExportToExcel="true"
+                                             useVariantManagement="false"
+                                             useTablePersonalisation="true"
+                                             persistencyKey="STOTablePersonalization"
+                                             header="{i18n>pinnacleSTOTableTitle}"
+                                             showRowCount="true"
+                                             enableAutoBinding="true"
+                                             demandPopin="true"
+                                             beforeRebindTable="onBeforeRebindSTOTable"
+                                             class="sapUiSizeCompact">
+                            
+                            <smartTable:customToolbar>
+                                <Toolbar>
+                                    <ToolbarSpacer/>
+                                    <Button text="{i18n>getSelectedBtn}" press="onGetSelectedSTO" icon="sap-icon://multi-select"/>
+                                </Toolbar>
+                            </smartTable:customToolbar>
+                        </smartTable:SmartTable>
+                    </content>
+                </Panel>
+            </VBox>
+        </f:content>
+    </f:DynamicPage>
+</mvc:View>

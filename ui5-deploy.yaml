@@ -1,0 +1,24 @@
+# yaml-language-server: $schema=https://sap.github.io/ui5-tooling/schema/ui5.yaml.json
+
+specVersion: "3.1"
+metadata:
+  name: com.atg.ptp.stocktransorder
+type: application
+builder:
+  resources:
+    excludes:
+      - /test/**
+      - /localService/**
+  customTasks:
+    - name: deploy-to-abap
+      afterTask: generateCachebusterInfo
+      configuration:
+        target:
+          url: https://vhltvds4ci.sap.atg.altayer.com:44300
+          client: '200'
+        app:
+          name: ZBSP_PTP_STKREP
+          package: ZATG_R2_PTP_CREATE_STO_T2
+          transport: DS4K904826
+        exclude:
+          - /test/

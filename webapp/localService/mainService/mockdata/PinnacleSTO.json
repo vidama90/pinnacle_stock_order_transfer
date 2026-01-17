@@ -1,0 +1,47 @@
+[
+  {
+    "StockTransferOrderNo": "4500000001",
+    "StockTransferOrderItemNo": "00010",
+    "Material": "ADI-001-BLK-8",
+    "MaterialDescription": "Adidas Running Shoes Black UK8",
+    "Supplier": "0000100001",
+    "ReceivingPlant": "1000",
+    "StorageLocation": "0001",
+    "POType": "NB",
+    "Brand": "ADIDAS",
+    "PurchasingOrganization": "1000",
+    "Colour": "BLACK",
+    "Season": "2024SS",
+    "CreatedBy": "TESTUSER1"
+  },
+  {
+    "StockTransferOrderNo": "4500000002",
+    "StockTransferOrderItemNo": "00010",
+    "Material": "NIK-100-WHT-10",
+    "MaterialDescription": "Nike Air Max White US10",
+    "Supplier": "0000100002",
+    "ReceivingPlant": "2000",
+    "StorageLocation": "0002",
+    "POType": "NB",
+    "Brand": "NIKE",
+    "PurchasingOrganization": "2000",
+    "Colour": "WHITE",
+    "Season": "2024AW",
+    "CreatedBy": "TESTUSER2"
+  },
+  {
+    "StockTransferOrderNo": "4500000003",
+    "StockTransferOrderItemNo": "00010",
+    "Material": "PUM-200-RED-7",
+    "MaterialDescription": "Puma Sneakers Red Size 7",
+    "Supplier": "0000100003",
+    "ReceivingPlant": "3000",
+    "StorageLocation": "0003",
+    "POType": "NB",
+    "Brand": "PUMA",
+    "PurchasingOrganization": "3000",
+    "Colour": "RED",
+    "Season": "2024SS",
+    "CreatedBy": "TESTUSER3"
+  }
+]
